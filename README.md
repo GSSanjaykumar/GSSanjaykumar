@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="Sanjay, GenAI &amp; LLM Application Developer" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="Sanjay, AI/ML &amp; Generative AI Developer" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="About: recent work as a git log" width="100%"></picture>
 
@@ -13,11 +13,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-head-dark.svg"><img src="profile/cards/projects-head-light.svg" alt="Selected work" width="100%"></picture>
 
-<a href="https://github.com/GSSanjaykumar/LAND-JEPA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="LAND-JEPA: Self-supervised TCN with JEPA pre-training for landslide early warning across 8 Northeast India highway corridors, forecasting 6h to 72h ahead." width="49%"></picture></a>
-<a href="https://github.com/GSSanjaykumar/IMS-Smart-Mail-Hub"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" alt="IMS Smart Mail Hub: Gmail-connected college email intelligence: 8-category hybrid classifier, task extraction with confidence scores and collision detection." width="49%"></picture></a>
+<a href="https://github.com/GSSanjaykumar/Personal-Finance-X-Ray"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="Personal Finance X-Ray: Bank statement PDF parsing, transaction normalization, merchant identification, categorization, spending analysis, recurring transactions and budget tracking." width="49%"></picture></a>
+<a href="https://github.com/GSSanjaykumar/IMS-Smart-Mail-Hub"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" alt="IMS Smart Mail Hub: Gmail-connected email intelligence system with AI classification, summaries, task extraction, deadline detection and confidence scoring." width="49%"></picture></a>
 
-<a href="https://github.com/GSSanjaykumar/Personal-Finance-X-Ray"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" alt="Personal Finance X-Ray: Bank and UPI statement intelligence: parsing, categorization and an anomaly, forecasting and RAG layer on top." width="49%"></picture></a>
-<a href="https://github.com/GSSanjaykumar/Health-Insurance-Cost-Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" alt="Insurance Cost Prediction: Gradient Boosting model that predicts health insurance cost, built as a machine learning lab mini project." width="49%"></picture></a>
+<a href="https://github.com/GSSanjaykumar/California-House-Price-Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" alt="California House Price Prediction: Neural-network regression on the California Housing dataset, comparing baseline and improved architectures." width="49%"></picture></a>
+<a href="https://github.com/GSSanjaykumar/SIH-Public-Health-Chatbot"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" alt="SIH Public Health Chatbot: Multilingual public-health chatbot for disease awareness, healthcare information and emergency assistance." width="49%"></picture></a>
 
 <a href="https://github.com/GSSanjaykumar"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" alt="GitHub" width="94%"></picture></a>
 
