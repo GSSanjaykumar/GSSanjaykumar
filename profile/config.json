@@ -1,68 +1,166 @@
 {
   "username": "GSSanjaykumar",
   "name": "Sanjay",
-  "role": "GenAI & LLM Application Developer",
+  "role": "AI/ML & Generative AI Developer",
   "subtitle": "B.E. CSE (AI & ML) · Rajalakshmi Institute of Technology",
   "location": "Chennai, India",
-  "photoCrop": { "left": 0.13, "top": 0.055, "size": 0.74 },
+  "photoCrop": {
+    "left": 0.13,
+    "top": 0.055,
+    "size": 0.74
+  },
   "about": [
-    { "msg": "building LAND-JEPA, an AI landslide early-warning system for SIH 2026", "when": "2026" },
-    { "msg": "learning Transformers and GenAI core, RAG QA system is next", "when": "this month" },
-    { "msg": "built IMS Smart Mail Hub: Gmail + Gemini email intelligence, 30/30 on validation", "when": "2026" },
-    { "msg": "started B.E. CSE (AI & ML) at RIT Chennai", "when": "2024" }
+    {
+      "msg": "building Personal Finance X-Ray and AI-powered applications",
+      "when": "2026"
+    },
+    {
+      "msg": "learning Transformers, PyTorch, Deep Learning and LLM application development",
+      "when": "this month"
+    },
+    {
+      "msg": "built IMS Smart Mail Hub: Gmail integration, Gemini classification, task extraction",
+      "when": "2026"
+    },
+    {
+      "msg": "started B.E. CSE (AI & ML) at RIT Chennai",
+      "when": "2024"
+    }
   ],
   "stack": [
-    { "name": "Python", "slug": "python" },
-    { "name": "Java", "slug": "openjdk" },
-    { "name": "C", "slug": "c" },
-    { "name": "JavaScript", "slug": "javascript" },
-    { "name": "PyTorch", "slug": "pytorch" },
-    { "name": "scikit-learn", "slug": "scikitlearn" },
-    { "name": "Pandas", "slug": "pandas" },
-    { "name": "FastAPI", "slug": "fastapi" },
-    { "name": "Spring Boot", "slug": "springboot" },
-    { "name": "React", "slug": "react" },
-    { "name": "Vite", "slug": "vite" },
-    { "name": "MySQL", "slug": "mysql" },
-    { "name": "Gemini", "slug": "googlegemini" },
-    { "name": "Hugging Face", "slug": "huggingface" },
-    { "name": "Git", "slug": "git" },
-    { "name": "GitHub", "slug": "github" }
+    {
+      "name": "Python",
+      "slug": "python"
+    },
+    {
+      "name": "Java",
+      "slug": "openjdk"
+    },
+    {
+      "name": "C",
+      "slug": "c"
+    },
+    {
+      "name": "JavaScript",
+      "slug": "javascript"
+    },
+    {
+      "name": "PyTorch",
+      "slug": "pytorch"
+    },
+    {
+      "name": "scikit-learn",
+      "slug": "scikitlearn"
+    },
+    {
+      "name": "Pandas",
+      "slug": "pandas"
+    },
+    {
+      "name": "NumPy",
+      "slug": "numpy"
+    },
+    {
+      "name": "FastAPI",
+      "slug": "fastapi"
+    },
+    {
+      "name": "Spring Boot",
+      "slug": "springboot"
+    },
+    {
+      "name": "React",
+      "slug": "react"
+    },
+    {
+      "name": "Vite",
+      "slug": "vite"
+    },
+    {
+      "name": "MySQL",
+      "slug": "mysql"
+    },
+    {
+      "name": "Gemini",
+      "slug": "googlegemini"
+    },
+    {
+      "name": "Git",
+      "slug": "git"
+    },
+    {
+      "name": "GitHub",
+      "slug": "github"
+    }
   ],
   "projects": [
     {
-      "name": "LAND-JEPA",
-      "url": "https://github.com/GSSanjaykumar/LAND-JEPA",
-      "desc": "Self-supervised TCN with JEPA pre-training for landslide early warning across 8 Northeast India highway corridors, forecasting 6h to 72h ahead.",
+      "name": "Personal Finance X-Ray",
+      "url": "https://github.com/GSSanjaykumar/Personal-Finance-X-Ray",
+      "desc": "Bank statement PDF parsing, transaction normalization, merchant identification, categorization, spending analysis, recurring transactions and budget tracking.",
       "lang": "Python",
-      "tags": ["PyTorch", "JEPA", "Time-series"]
+      "tags": [
+        "FastAPI",
+        "React",
+        "Vite"
+      ]
     },
     {
       "name": "IMS Smart Mail Hub",
       "url": "https://github.com/GSSanjaykumar/IMS-Smart-Mail-Hub",
-      "desc": "Gmail-connected college email intelligence: 8-category hybrid classifier, task extraction with confidence scores and collision detection.",
+      "desc": "Gmail-connected email intelligence system with AI classification, summaries, task extraction, deadline detection and confidence scoring.",
       "lang": "Java",
-      "tags": ["Spring Boot", "React", "Gemini"]
+      "tags": [
+        "Spring Boot",
+        "React",
+        "MySQL",
+        "Gemini"
+      ]
     },
     {
-      "name": "Personal Finance X-Ray",
-      "url": "https://github.com/GSSanjaykumar/Personal-Finance-X-Ray",
-      "desc": "Bank and UPI statement intelligence: parsing, categorization and an anomaly, forecasting and RAG layer on top.",
+      "name": "California House Price Prediction",
+      "url": "https://github.com/GSSanjaykumar/California-House-Price-Prediction",
+      "desc": "Neural-network regression on the California Housing dataset, comparing baseline and improved architectures.",
       "lang": "Python",
-      "tags": ["FastAPI", "XGBoost", "ChromaDB"]
+      "tags": [
+        "PyTorch",
+        "Deep Learning"
+      ]
     },
     {
-      "name": "Insurance Cost Prediction",
-      "url": "https://github.com/GSSanjaykumar/Health-Insurance-Cost-Prediction",
-      "desc": "Gradient Boosting model that predicts health insurance cost, built as a machine learning lab mini project.",
+      "name": "SIH Public Health Chatbot",
+      "url": "https://github.com/GSSanjaykumar/SIH-Public-Health-Chatbot",
+      "desc": "Multilingual public-health chatbot for disease awareness, healthcare information and emergency assistance.",
       "lang": "Python",
-      "tags": ["scikit-learn", "Gradient Boosting"]
+      "tags": [
+        "Flask",
+        "NLP"
+      ]
     }
   ],
   "links": [
-    { "label": "GitHub", "slug": "github", "url": "https://github.com/GSSanjaykumar" },
-    { "label": "LinkedIn", "slug": "linkedin", "short": "in", "url": "https://www.linkedin.com/in/YOUR-HANDLE" },
-    { "label": "Email", "slug": "gmail", "short": "@", "url": "mailto:YOUR-EMAIL" },
-    { "label": "Instagram", "slug": "instagram", "short": "ig", "url": "https://www.instagram.com/YOUR-HANDLE" }
+    {
+      "label": "GitHub",
+      "slug": "github",
+      "url": "https://github.com/GSSanjaykumar"
+    },
+    {
+      "label": "LinkedIn",
+      "slug": "linkedin",
+      "short": "in",
+      "url": "https://www.linkedin.com/in/YOUR-HANDLE"
+    },
+    {
+      "label": "Email",
+      "slug": "gmail",
+      "short": "@",
+      "url": "mailto:YOUR-EMAIL"
+    },
+    {
+      "label": "Instagram",
+      "slug": "instagram",
+      "short": "ig",
+      "url": "https://www.instagram.com/YOUR-HANDLE"
+    }
   ]
 }

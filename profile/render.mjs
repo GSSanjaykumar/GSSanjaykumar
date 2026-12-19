@@ -369,7 +369,7 @@ async function projectsHead(T) {
 const LANGCOL = { Python: 4, Java: 3, JavaScript: 2, C: 1 };
 async function project(T, p, idx) {
   const W = 630, H = 200;
-  let b = frame(W, H, T) + txt(36, 54, clip(p.name, 28), { size: 22, w: 700, k: 'fade', d: 0.2 });
+  let b = frame(W, H, T) + txt(36, 54, clip(p.name, 36), { size: 22, w: 700, k: 'fade', d: 0.2 });
   const rng = rngFor(hash7(p.name).charCodeAt(0) * 97 + idx);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++)
     b += `<rect ${A('pop', 0.3 + (c + r) * 0.12)} x="${W - 36 - 5 * 14 + c * 14}" y="${30 + r * 14}" width="11" height="11" rx="2.5" fill="${T.stops[Math.floor(rng() * 5)]}"/>`;

@@ -27,7 +27,7 @@ const base = await gql(
   `query($login:String!){ user(login:$login){
     createdAt followers{totalCount}
     pullRequests{totalCount} issues{totalCount}
-    repositories(ownerAffiliations:OWNER,isFork:false,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){
+    repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){
       totalCount
       nodes{ stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } } }
     }
