@@ -162,5 +162,73 @@
       "short": "ig",
       "url": "https://www.instagram.com/YOUR-HANDLE"
     }
+  ],
+  "manifest": {
+    "label": "SEC.01 // DIGITAL IDENTITY",
+    "headline": "BUILDING AI THAT SHIPS.",
+    "tags": [
+      "AI/ML Developer",
+      "Generative AI",
+      "LLM Applications",
+      "Full-stack AI"
+    ],
+    "lead": "I build where machine learning meets real products.",
+    "para": "From a bank-statement intelligence system to a Gmail-connected email assistant, I like turning messy real-world data into applications people can actually use, and I'm now going deeper into Transformers and LLM apps.",
+    "focus": [
+      "GenAI & LLM applications",
+      "ML & deep learning with PyTorch",
+      "AI-backed full-stack products",
+      "Hackathon builds (SIH)",
+      "Open to internships & placements"
+    ],
+    "footer": "OBSESSING OVER DATA, MODELS, CLEAN APIS & SHIPPING THINGS THAT WORK"
+  },
+  "radar": [
+    {
+      "label": "Programming",
+      "value": 75
+    },
+    {
+      "label": "ML / DL",
+      "value": 70
+    },
+    {
+      "label": "GenAI",
+      "value": 60
+    },
+    {
+      "label": "Backend",
+      "value": 65
+    },
+    {
+      "label": "Frontend",
+      "value": 50
+    },
+    {
+      "label": "Databases",
+      "value": 60
+    }
+  ],
+  "exploring": [
+    {
+      "name": "Transformers & attention",
+      "status": "learning"
+    },
+    {
+      "name": "PyTorch deep learning",
+      "status": "learning"
+    },
+    {
+      "name": "Hugging Face ecosystem",
+      "status": "learning"
+    },
+    {
+      "name": "LLM application development",
+      "status": "learning"
+    },
+    {
+      "name": "RAG question-answering system",
+      "status": "next"
+    }
   ]
 }

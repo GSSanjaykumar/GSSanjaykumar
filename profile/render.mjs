@@ -18,9 +18,9 @@ const SAMPLE = !data;
 
 // ---------- theme ----------
 const THEMES = {
-  light: { card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A', tile: '#F6E9E1', sweep: '#E1141A',
+  light: { dark: false, card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A', tile: '#F6E9E1', sweep: '#E1141A',
     stops: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'] },
-  dark: { card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B', tile: '#1C1011', sweep: '#FFFFFF',
+  dark: { dark: true, card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B', tile: '#1C1011', sweep: '#FFFFFF',
     stops: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'] },
 };
 const hex2 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -33,8 +33,8 @@ const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quo
 const A = (k, d = 0) => `class="a ${k}" style="animation-delay:${d.toFixed(2)}s"`;
 const frame = (w, h, T) => `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="14" fill="${T.card}" stroke="${T.border}"/>`;
 const txt = (x, y, s, o = {}) => {
-  const { size = 16, fill = 'currentColor', w = 400, anchor = 'start', k, d = 0 } = o;
-  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}"${k ? ' ' + A(k, d) : ''}>${e(s)}</text>`;
+  const { size = 16, fill = 'currentColor', w = 400, anchor = 'start', k, d = 0, ls } = o;
+  return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}"${ls ? ` letter-spacing="${ls}"` : ''}${k ? ' ' + A(k, d) : ''}>${e(s)}</text>`;
 };
 const dots = (T) => [0, 1, 2].map((i) => `<circle cx="${36 + i * 22}" cy="34" r="6" fill="${T.stops[3 - i]}"/>`).join('');
 const wrap = (s, n) => { const out = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > n) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out; };
@@ -64,6 +64,7 @@ svg{font-family:JB,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--b:${T.
 .cover{animation-name:cover;transform-origin:100% 50%;animation-timing-function:steps(24)}
 .sweep{animation-name:sweep;animation-timing-function:ease-in-out}
 .ring{animation-name:ring}
+.rise{animation-name:rise;transform-origin:50% 100%}
 @keyframes pop{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:scale(1.18)}5%,90%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(.4)}}
 @keyframes drop{0%{opacity:0;transform:translateY(-44px)}4%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(10px)}}
 @keyframes fade{0%{opacity:0}5%,90%{opacity:1}97%,100%{opacity:0}}
@@ -72,6 +73,7 @@ svg{font-family:JB,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--b:${T.
 @keyframes light{0%,2%{fill:var(--f)}6%,88%{fill:var(--b)}96%,100%{fill:var(--f)}}
 @keyframes cover{0%{opacity:1;transform:scaleX(1)}12%{opacity:1;transform:scaleX(0)}13%,90%{opacity:0;transform:scaleX(0)}97%,100%{opacity:1;transform:scaleX(1)}}
 @keyframes sweep{0%,24%{opacity:0;transform:translateX(0)}26%{opacity:1}44%{opacity:1;transform:translateX(840px)}46%,100%{opacity:0;transform:translateX(840px)}}
+@keyframes rise{0%{opacity:0;transform:scaleY(0)}6%{opacity:1;transform:scaleY(1.08)}9%,90%{opacity:1;transform:scaleY(1)}97%,100%{opacity:0;transform:scaleY(.2)}}
 @keyframes ring{0%,3%{stroke-opacity:0;fill-opacity:.4}7%,90%{stroke-opacity:1;fill-opacity:1}97%,100%{stroke-opacity:0;fill-opacity:.4}}
 @media (prefers-reduced-motion:reduce){.a{animation:none!important}}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" color="${T.text}" role="img" aria-label="${e(title)}"><title>${e(title)}</title><style>${css}</style>${body}</svg>`;
@@ -88,6 +90,20 @@ function icon(slug, x, y, size, color, short = '</>') {
   if (slug === 'gmail') return `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><polyline points="2,7 12,14 22,7"/></g>`;
   if (short === '</>') return `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8,6 2,12 8,18"/><polyline points="16,6 22,12 16,18"/></g>`;
   return `<g><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${size * 0.2}" fill="${color}"/><text x="${x + size / 2}" y="${y + size * 0.7}" font-size="${size * 0.5}" font-weight="700" text-anchor="middle" fill="#fff">${e(short)}</text></g>`;
+}
+
+
+// original brand colour for a logo, nudged only when it would be invisible on the card
+const lumOf = (h) => { const [r, g, b] = hex2(h).map((v) => v / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const BRAND_OVERRIDE = { openjdk: '#ED8B00' };
+function brandColor(slug, T) {
+  const ic = siBySlug.get(slug);
+  if (!ic) return T.stops[3];
+  const base = BRAND_OVERRIDE[slug] || '#' + ic.hex;
+  let c = base;
+  if (T.dark) { for (let t = 0.1; lumOf(c) < 0.3 && t <= 1; t += 0.1) c = lerpHex(base, '#FFFFFF', t); }
+  else if (lumOf(c) > 0.9) c = lerpHex(c, '#000000', 0.35);
+  return c;
 }
 
 // ---------- face ----------
@@ -268,7 +284,7 @@ async function stack(T) {
   cfg.stack.forEach((s, i) => {
     const r = Math.floor(i / per), c = i % per;
     const x = 46 + c * 150, y = 70 + r * 116;
-    b += `<g ${A('flip', 0.3 + i * 0.2)}><rect x="${x}" y="${y}" width="138" height="104" rx="10" fill="${T.tile}" stroke="${T.border}"/>${icon(s.slug, x + 51, y + 18, 36, T.stops[3])}${txt(x + 69, y + 84, s.name, { size: 14, anchor: 'middle' })}</g>`;
+    b += `<g ${A('flip', 0.3 + i * 0.2)}><rect x="${x}" y="${y}" width="138" height="104" rx="10" fill="${T.tile}" stroke="${T.border}"/>${icon(s.slug, x + 51, y + 18, 36, brandColor(s.slug, T))}${txt(x + 69, y + 84, s.name, { size: 14, anchor: 'middle' })}</g>`;
   });
   return build(W, H, T, b, { title: 'Tech stack' });
 }
@@ -405,12 +421,114 @@ async function footer(T) {
   return build(W, H, T, b, { title: 'git push origin main: Everything up-to-date' });
 }
 
+
+async function manifest(T) {
+  const m = cfg.manifest, W = 1280, H = 340;
+  let b = frame(W, H, T);
+  b += `<defs><linearGradient id="ab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.stops[3]}"/><stop offset="1" stop-color="${T.stops[4]}"/></linearGradient></defs>`;
+  b += `<rect ${A('grow', 0.1)} x="26" y="40" width="4" height="${H - 80}" rx="2" fill="url(#ab)"/>`;
+  b += txt(56, 62, m.label, { size: 13, w: 700, fill: T.stops[3], ls: 2, k: 'fade', d: 0.2 });
+  b += txt(W - 56, 62, 'PROFILE.MANIFEST', { size: 12, fill: T.sub, anchor: 'end', ls: 2 });
+  b += txt(56, 118, m.headline, { size: 46, w: 700, k: 'fade', d: 0.4 });
+  let x = 56;
+  const cw = 16 * 0.6;
+  b += txt(x, 156, cfg.name, { size: 16, w: 700, k: 'fade', d: 0.8 }); x += (cfg.name.length + 3) * cw;
+  m.tags.forEach((t, i) => {
+    b += txt(x, 156, t, { size: 16, fill: T.stops[i % 2 ? 4 : 3], k: 'fade', d: 0.9 + i * 0.15 }); x += t.length * cw;
+    if (i < m.tags.length - 1) { b += txt(x + cw, 156, '|', { size: 16, fill: T.sub }); x += 3 * cw; }
+  });
+  b += txt(56, 208, m.lead, { size: 18, w: 700, k: 'fade', d: 1.4 });
+  wrap(m.para, 78).slice(0, 3).forEach((l, i) => { b += txt(56, 238 + i * 24, l, { size: 15, fill: T.sub, k: 'fade', d: 1.6 + i * 0.2 }); });
+  b += txt(56, H - 28, m.footer, { size: 11, fill: T.sub, ls: 2 });
+  b += `<rect ${A('fade', 1.2)} x="880" y="96" width="360" height="200" rx="12" fill="${T.tile}" stroke="${T.border}"/>`;
+  b += txt(904, 128, '// FOCUS AREAS', { size: 12, w: 700, fill: T.stops[3], ls: 2, k: 'fade', d: 1.4 });
+  m.focus.slice(0, 5).forEach((f, i, a) => { b += txt(904, 162 + i * 28, '> ' + clip(f, 32), { size: 14, w: i === a.length - 1 ? 700 : 400, fill: i === a.length - 1 ? T.stops[3] : 'currentColor', k: 'fade', d: 1.6 + i * 0.25 }); });
+  return build(W, H, T, b, { title: 'Digital identity' });
+}
+
+async function radar(T) {
+  const W = 630, H = 340, cx = 315, cy = 188, R = 98, ax = cfg.radar, n = ax.length;
+  const pt = (i, f) => [cx + Math.sin((2 * Math.PI * i) / n) * R * f, cy - Math.cos((2 * Math.PI * i) / n) * R * f];
+  const poly = (f) => ax.map((_, i) => pt(i, f).map((v) => v.toFixed(1)).join(',')).join(' ');
+  let b = frame(W, H, T) + txt(36, 44, '~/skill-radar', { size: 18, w: 700 }) + txt(W - 36, 44, 'self-rated', { size: 11, fill: T.sub, anchor: 'end' });
+  [0.25, 0.5, 0.75, 1].forEach((f) => { b += `<polygon points="${poly(f)}" fill="${f === 1 ? T.tile : 'none'}" stroke="${T.border}" stroke-width="1"/>`; });
+  ax.forEach((_, i) => { const [x, y] = pt(i, 1); b += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${T.border}"/>`; });
+  const dp = ax.map((a, i) => pt(i, a.value / 100).map((v) => v.toFixed(1)).join(',')).join(' ');
+  b += `<polygon class="a pop" style="animation-delay:.6s;transform-box:view-box;transform-origin:${cx}px ${cy}px" points="${dp}" fill="${T.stops[3]}" fill-opacity=".3" stroke="${T.stops[3]}" stroke-width="2" stroke-linejoin="round"/>`;
+  ax.forEach((a, i) => {
+    const [x, y] = pt(i, a.value / 100), [lx, ly] = pt(i, 1.22), s = Math.sin((2 * Math.PI * i) / n);
+    b += `<circle ${A('pop', 1 + i * 0.12)} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${T.stops[4]}"/>`;
+    b += txt(lx.toFixed(1), (ly + 4).toFixed(1), a.label, { size: 12, anchor: s > 0.3 ? 'start' : s < -0.3 ? 'end' : 'middle', fill: T.sub, k: 'fade', d: 1 + i * 0.12 });
+  });
+  return build(W, H, T, b, { title: 'Skill radar' });
+}
+
+async function exploring(T) {
+  const W = 630, H = 340;
+  let b = frame(W, H, T) + txt(36, 44, '~/currently-exploring', { size: 18, w: 700 });
+  cfg.exploring.slice(0, 5).forEach((it, i) => {
+    const y = 96 + i * 46, d = 0.4 + i * 0.35, next = it.status === 'next';
+    b += `<rect ${A('pop', d)} x="36" y="${y - 12}" width="12" height="12" rx="3" fill="${next ? T.stops[1] : T.stops[3]}"/>`;
+    b += txt(62, y, it.name, { size: 16, k: 'fade', d });
+    const w = it.status.length * 8.4 + 24;
+    b += `<g ${A('fade', d)}><rect x="${W - 36 - w}" y="${y - 19}" width="${w}" height="26" rx="13" fill="${next ? 'none' : T.tile}" stroke="${next ? T.sub : T.border}"/>${txt(W - 36 - w / 2, y - 2, it.status, { size: 12, anchor: 'middle', fill: next ? T.sub : T.stops[3] })}</g>`;
+  });
+  return build(W, H, T, b, { title: 'Currently exploring' });
+}
+
+async function isoCal(T) {
+  const W = 1280, H = 470, s = 11, k = 0.866, ox = 40 + 6 * k * s, oy = 150;
+  const P = (c, r, h = 0) => [ox + (c - r) * k * s, oy + (c + r) * 0.5 * s - h];
+  const pts = (cs, h) => cs.map(([c, r]) => P(c, r, h).map((v) => v.toFixed(1)).join(',')).join(' ');
+  const maxC = Math.max(1, ...windowDays.map((d) => d.count));
+  const cells = [];
+  weeks.forEach((col, c) => col.forEach((d, r) => { if (d) cells.push({ c, r, d }); }));
+  cells.sort((a, z) => a.c + a.r - (z.c + z.r) || a.r - z.r);
+  let b = frame(W, H, T) + txt(40, 44, '~/contribution-calendar', { size: 18, w: 700 }) + sampleTag(T, W - 40, 44);
+  const g = 0.12;
+  for (const { c, r, d } of cells) {
+    const h = d.count > 0 ? 6 + 78 * Math.sqrt(d.count / maxC) : 1.6;
+    const base = T.stops[level(d.count)];
+    const co = [[c + g, r + g], [c + 1 - g, r + g], [c + 1 - g, r + 1 - g], [c + g, r + 1 - g]];
+    const faces = `<polygon points="${pts([co[1], co[2]], 0)} ${pts([co[2], co[1]], h)}" fill="${lerpHex(base, '#000000', 0.22)}"/>`
+      + `<polygon points="${pts([co[2], co[3]], 0)} ${pts([co[3], co[2]], h)}" fill="${lerpHex(base, '#000000', 0.4)}"/>`
+      + `<polygon points="${pts(co, h)}" fill="${base}"/>`;
+    b += d.count > 0 ? `<g ${A('rise', c * 0.05)}>${faces}</g>` : faces;
+  }
+  const total = windowDays.reduce((a, d) => a + d.count, 0);
+  const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+  const blocks = [
+    ['// COMMIT STREAKS', [['Best streak', days(allS.best ? allS.best.e - allS.best.s + 1 : 0)], ['Current streak', days(allS.current ? allS.current.e - allS.current.s + 1 : 0)]]],
+    ['// COMMITS PER DAY', [['Highest in a day', String(maxC)], ['Average per day', (total / windowDays.length).toFixed(2)]]],
+    ['// LAST 12 MONTHS', [['Contributions', total.toLocaleString('en-US')], ['Active days', String(windowDays.filter((d) => d.count > 0).length)]]],
+  ];
+  b += `<rect x="868" y="70" width="1" height="${H - 110}" fill="${T.border}"/>`;
+  blocks.forEach(([hd, rows], bi) => {
+    const y0 = 104 + bi * 122, d = 0.8 + bi * 0.5;
+    b += txt(900, y0, hd, { size: 12, w: 700, fill: T.stops[3], ls: 2, k: 'fade', d });
+    rows.forEach(([l, v], li) => {
+      b += txt(900, y0 + 38 + li * 36, l, { size: 14, fill: T.sub, k: 'fade', d });
+      b += txt(W - 40, y0 + 38 + li * 36, v, { size: 22, w: 700, anchor: 'end', k: 'fade', d });
+    });
+  });
+  return build(W, H, T, b, { title: 'Isometric contribution calendar' });
+}
+
+async function divider(T) {
+  const W = 1280, H = 48;
+  let b = `<rect ${A('fade', 0.2)} x="40" y="23" width="${W / 2 - 120}" height="2" rx="1" fill="${T.stops[2]}" opacity=".5"/><rect ${A('fade', 0.2)} x="${W / 2 + 80}" y="23" width="${W / 2 - 120}" height="2" rx="1" fill="${T.stops[2]}" opacity=".5"/>`;
+  b += `<rect x="${W / 2 - 60}" y="9" width="120" height="30" rx="15" fill="${T.tile}" stroke="${T.border}"/>`;
+  b += txt(W / 2 - 34, 29, '//', { size: 13, fill: T.sub, anchor: 'middle' }) + txt(W / 2 + 34, 29, '//', { size: 13, fill: T.sub, anchor: 'middle' });
+  b += `<polygon ${A('pop', 0.5)} points="${W / 2},18 ${W / 2 + 6},24 ${W / 2},30 ${W / 2 - 6},24" fill="${T.stops[3]}"/>`;
+  return build(W, H, T, b, { title: 'Section divider' });
+}
+
 // ---------- write ----------
 const jobs = [];
 for (const mode of ['light', 'dark']) {
   const T = THEMES[mode];
   const w = (name, p) => jobs.push(p.then((s) => fs.writeFileSync(path.join(OUT, `${name}-${mode}.svg`), s)));
-  w('header', header(T, mode)); w('about', about(T)); w('stack', stack(T)); w('stats', stats(T)); w('languages', languages(T));
+  w('header', header(T, mode)); w('manifest', manifest(T)); w('radar', radar(T)); w('exploring', exploring(T)); w('isocal', isoCal(T)); w('divider', divider(T)); w('about', about(T)); w('stack', stack(T)); w('stats', stats(T)); w('languages', languages(T));
   w('streak', streak(T)); w('projects-head', projectsHead(T)); w('footer', footer(T));
   cfg.projects.slice(0, 4).forEach((p, i) => w(`project-${i + 1}`, project(T, p, i)));
   liveLinks.forEach((l, i) => w(`link-${i + 1}`, linkBtn(T, l)));
@@ -429,12 +547,21 @@ ${pic('header', `${cfg.name}, ${cfg.role}`, '100%')}
 
 ${pic('about', 'About: recent work as a git log', '100%')}
 
+${pic('divider', 'Divider', '100%')}
+
+${pic('manifest', 'Digital identity', '100%')}
+
 ${pic('stack', 'Tech stack', '100%')}
+
+${pic('radar', 'Skill radar', '49%')}
+${pic('exploring', 'Currently exploring', '49%')}
+
+${pic('divider', 'Divider', '100%')}
 
 ${pic('stats', 'GitHub stats as towers of blocks', '49%')}
 ${pic('languages', 'Language breakdown, one square per percent', '49%')}
 
-${pic('streak', 'Contribution graph with longest streak highlighted', '100%')}
+${pic('isocal', 'Isometric 3D contribution calendar with streak stats', '100%')}
 
 ${pic('projects-head', 'Selected work', '100%')}
 
