@@ -4,12 +4,21 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="About: recent work as a git log" width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/divider-dark.svg"><img src="profile/cards/divider-light.svg" alt="Divider" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/manifest-dark.svg"><img src="profile/cards/manifest-light.svg" alt="Digital identity" width="100%"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/radar-dark.svg"><img src="profile/cards/radar-light.svg" alt="Skill radar" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/exploring-dark.svg"><img src="profile/cards/exploring-light.svg" alt="Currently exploring" width="49%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/divider-dark.svg"><img src="profile/cards/divider-light.svg" alt="Divider" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats as towers of blocks" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Language breakdown, one square per percent" width="49%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribution graph with longest streak highlighted" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/isocal-dark.svg"><img src="profile/cards/isocal-light.svg" alt="Isometric 3D contribution calendar with streak stats" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-head-dark.svg"><img src="profile/cards/projects-head-light.svg" alt="Selected work" width="100%"></picture>
 
